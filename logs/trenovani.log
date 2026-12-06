@@ -1,0 +1,60 @@
+22:04:18  Data: 187 vzorků, 44 příznaků
+22:04:18  Třídy: 0 (normální) = 39 (20.9 %), 1 (abnormální) = 148 (79.1 %)
+22:04:18  Chybějící hodnoty: 398 (4.8 % buněk), řádků s alespoň jednou NaN: 159
+22:04:18  Extrémní hodnoty (mimo Q1 - 3 IQR, Q3 + 3 IQR): 136 hodnot u 29 pacientů, z toho třída 1: 29 pacientů
+22:04:18  === Porovnání kandidátů: opakovaná stratifikovaná 5-fold CV, 10 repetic ===
+22:05:29  LR (surová data)             MCC = 0.429 ± 0.025   AUC = 0.849   Se = 0.708   Sp = 0.808   (71 s)
+22:06:50  LR (bez skóre ischemie)      MCC = 0.490 ± 0.024   AUC = 0.870   Se = 0.804   Sp = 0.754   (81 s)
+22:08:11  LR                           MCC = 0.550 ± 0.024   AUC = 0.873   Se = 0.845   Sp = 0.764   (81 s)
+22:09:37  SVM                          MCC = 0.535 ± 0.023   AUC = 0.854   Se = 0.849   Sp = 0.738   (86 s)
+22:10:57  NB                           MCC = 0.491 ± 0.031   AUC = 0.859   Se = 0.745   Sp = 0.841   (80 s)
+22:12:17  kNN                          MCC = 0.550 ± 0.029   AUC = 0.855   Se = 0.860   Sp = 0.736   (80 s)
+22:16:47  RF                           MCC = 0.504 ± 0.029   AUC = 0.859   Se = 0.843   Sp = 0.708   (270 s)
+22:19:26  MLP                          MCC = 0.546 ± 0.021   AUC = 0.868   Se = 0.841   Sp = 0.767   (159 s)
+22:22:05  Ensemble (LR + MLP)          MCC = 0.547 ± 0.026   AUC = 0.871   Se = 0.838   Sp = 0.772   (159 s)
+22:22:05  Souhrn (průměr přes repetice; MCC_train = resubstituce na trénovací části foldu):
+                         MCC_prumer  MCC_sd  AUC_prumer  Acc_prumer  BAcc_prumer  Se_prumer  Sp_prumer  PPV_prumer  NPV_prumer  F1_prumer  kappa_prumer  MCC_train_prumer  prah_prumer
+model                                                                                                                                                                                 
+LR                            0.550   0.024       0.873       0.828        0.804      0.845      0.764       0.931       0.566      0.886         0.539             0.607        0.401
+kNN                           0.550   0.029       0.855       0.834        0.798      0.860      0.736       0.925       0.582      0.891         0.543             1.000        0.602
+Ensemble (LR + MLP)           0.547   0.026       0.871       0.824        0.805      0.838      0.772       0.933       0.557      0.883         0.534             0.603        0.535
+MLP                           0.546   0.021       0.868       0.825        0.804      0.841      0.767       0.932       0.560      0.884         0.534             0.604        0.668
+SVM                           0.535   0.023       0.854       0.826        0.794      0.849      0.738       0.925       0.563      0.885         0.526             0.630        0.672
+RF                            0.504   0.029       0.859       0.815        0.775      0.843      0.708       0.917       0.545      0.878         0.496             0.740        0.539
+NB                            0.491   0.031       0.859       0.765        0.793      0.745      0.841       0.947       0.465      0.833         0.451             0.547        0.068
+LR (bez skóre ischemie)       0.490   0.024       0.870       0.794        0.779      0.804      0.754       0.926       0.504      0.860         0.472             0.573        0.425
+LR (surová data)              0.429   0.025       0.849       0.729        0.758      0.708      0.808       0.934       0.423      0.805         0.386             0.592        0.509
+22:22:05  Friedmanův test (MCC, bloky = repetice): chi2_F = 55.49, p = 3.6e-09
+22:22:05  Průměrné pořadí (1 = nejlepší):
+LR                         2.75
+MLP                        2.95
+kNN                        3.00
+Ensemble (LR + MLP)        3.20
+SVM                        4.10
+RF                         6.20
+NB                         6.80
+LR (bez skóre ischemie)    7.10
+LR (surová data)           8.90
+22:22:05  Nemenyi: kritický rozdíl pořadí CD = 3.80 (q_0.05 = 3.102)
+22:22:05  Modely, které se od nejlépe hodnoceného (LR) významně neliší: SVM, kNN, RF, MLP, Ensemble (LR + MLP)
+22:22:05  Wilcoxonův párový test LR vs. kNN (MCC v repeticích): p = 0.922
+22:22:05  McNemarův test LR vs. kNN (OOF predikce 1. repetice): n01 = 0, n10 = 7, M = 5.14, p = 0.0233
+22:22:05  Automaticky zvolen model s nejvyšším průměrným MCC: LR
+22:22:05  === Finální model: LR ===
+22:22:10  Příznaky na vstupu klasifikátoru (10): SSS, SRS, SDS, min_z_zatez, min_z_klid, pocet_defektu_zatez, pocet_defektu_klid, ischemie_soucet, ischemie_max, pocet_ischemickych_oblasti_z
+22:22:10  Rozhodovací práh (max. MCC ve vnitřní CV): 0.376
+22:22:10  Koeficienty logistické regrese (standardizované příznaky):
+min_z_zatez                    -0.320
+min_z_klid                     -0.201
+SRS                             0.163
+pocet_defektu_klid              0.173
+ischemie_max                    0.184
+ischemie_soucet                 0.222
+pocet_ischemickych_oblasti_z    0.231
+SSS                             0.246
+SDS                             0.258
+pocet_defektu_zatez             0.340
+22:22:10  Resubstituce (trénovací data): MCC = 0.592, Acc = 0.845, Se = 0.858, Sp = 0.795
+22:22:10  Odhad úspěšnosti na nových datech (CV): MCC = 0.550 ± 0.024 (sd přes repetice), fold-level sd = 0.153
+22:22:10  Rozdíl MCC resubstituce - CV = 0.042 (míra přeučení)
+22:22:11  Model uložen: models\model.joblib

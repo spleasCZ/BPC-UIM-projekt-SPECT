@@ -1,0 +1,60 @@
+22:22:28  Data: 187 vzorků, 44 příznaků
+22:22:28  Třídy: 0 (normální) = 39 (20.9 %), 1 (abnormální) = 148 (79.1 %)
+22:22:28  Chybějící hodnoty: 398 (4.8 % buněk), řádků s alespoň jednou NaN: 159
+22:22:28  Extrémní hodnoty (mimo Q1 - 3 IQR, Q3 + 3 IQR): 136 hodnot u 29 pacientů, z toho třída 1: 29 pacientů
+22:22:28  === Porovnání kandidátů: opakovaná stratifikovaná 5-fold CV, 10 repetic ===
+22:23:48  surová (44)                  MCC = 0.458 ± 0.022   AUC = 0.855   Se = 0.726   Sp = 0.823   (80 s)
+22:25:05  surová + rozdíly (66)        MCC = 0.444 ± 0.027   AUC = 0.849   Se = 0.703   Sp = 0.833   (77 s)
+22:26:27  surová + skóre (51)          MCC = 0.472 ± 0.025   AUC = 0.864   Se = 0.748   Sp = 0.813   (82 s)
+22:27:49  skóre + rozdíly (29)         MCC = 0.485 ± 0.021   AUC = 0.846   Se = 0.793   Sp = 0.764   (82 s)
+22:29:11  skóre + souhrnné (13)        MCC = 0.478 ± 0.035   AUC = 0.873   Se = 0.813   Sp = 0.726   (82 s)
+22:30:33  skóre (7)                    MCC = 0.490 ± 0.024   AUC = 0.870   Se = 0.804   Sp = 0.754   (82 s)
+22:31:54  skóre + ischemie (10)        MCC = 0.550 ± 0.024   AUC = 0.873   Se = 0.845   Sp = 0.764   (81 s)
+22:33:03  skóre + ischemie, imputace medián MCC = 0.511 ± 0.035   AUC = 0.871   Se = 0.822   Sp = 0.754   (69 s)
+22:34:26  skóre + ischemie, ořez 1 %   MCC = 0.549 ± 0.022   AUC = 0.873   Se = 0.845   Sp = 0.762   (84 s)
+22:34:26  Souhrn (průměr přes repetice; MCC_train = resubstituce na trénovací části foldu):
+                                   MCC_prumer  MCC_sd  AUC_prumer  Acc_prumer  BAcc_prumer  Se_prumer  Sp_prumer  PPV_prumer  NPV_prumer  F1_prumer  kappa_prumer  MCC_train_prumer  prah_prumer
+model                                                                                                                                                                                           
+skóre + ischemie (10)                   0.550   0.024       0.873       0.828        0.804      0.845      0.764       0.931       0.566      0.886         0.539             0.607        0.401
+skóre + ischemie, ořez 1 %              0.549   0.022       0.873       0.828        0.803      0.845      0.762       0.931       0.566      0.886         0.538             0.608        0.396
+skóre + ischemie, imputace medián       0.511   0.035       0.871       0.807        0.788      0.822      0.754       0.927       0.527      0.871         0.496             0.585        0.414
+skóre (7)                               0.490   0.024       0.870       0.794        0.779      0.804      0.754       0.926       0.504      0.860         0.472             0.573        0.425
+skóre + rozdíly (29)                    0.485   0.021       0.846       0.787        0.779      0.793      0.764       0.927       0.494      0.855         0.464             0.605        0.436
+skóre + souhrnné (13)                   0.478   0.035       0.873       0.795        0.769      0.813      0.726       0.919       0.507      0.862         0.464             0.567        0.399
+surová + skóre (51)                     0.472   0.025       0.864       0.761        0.780      0.748      0.813       0.938       0.459      0.832         0.437             0.601        0.477
+surová (44)                             0.458   0.022       0.855       0.747        0.775      0.726      0.823       0.940       0.442      0.819         0.417             0.578        0.485
+surová + rozdíly (66)                   0.444   0.027       0.849       0.730        0.768      0.703      0.833       0.941       0.426      0.805         0.397             0.592        0.507
+22:34:26  Friedmanův test (MCC, bloky = repetice): chi2_F = 52.33, p = 1.5e-08
+22:34:26  Průměrné pořadí (1 = nejlepší):
+skóre + ischemie (10)                1.60
+skóre + ischemie, ořez 1 %           1.75
+skóre + ischemie, imputace medián    3.85
+skóre (7)                            5.25
+skóre + rozdíly (29)                 5.30
+skóre + souhrnné (13)                5.75
+surová + skóre (51)                  6.40
+surová (44)                          7.30
+surová + rozdíly (66)                7.80
+22:34:26  Nemenyi: kritický rozdíl pořadí CD = 3.80 (q_0.05 = 3.102)
+22:34:26  Modely, které se od nejlépe hodnoceného (skóre + ischemie (10)) významně neliší: skóre + rozdíly (29), skóre (7), skóre + ischemie, imputace medián, skóre + ischemie, ořez 1 %
+22:34:26  Wilcoxonův párový test skóre + ischemie (10) vs. skóre + ischemie, ořez 1 % (MCC v repeticích): p = 0.797
+22:34:26  McNemarův test skóre + ischemie (10) vs. skóre + ischemie, ořez 1 % (OOF predikce 1. repetice): n01 = 1, n10 = 4, M = 0.80, p = 0.371
+22:34:27  Automaticky zvolen model s nejvyšším průměrným MCC: skóre + ischemie (10)
+22:34:27  === Finální model: skóre + ischemie (10) ===
+22:34:32  Příznaky na vstupu klasifikátoru (10): SSS, SRS, SDS, min_z_zatez, min_z_klid, pocet_defektu_zatez, pocet_defektu_klid, ischemie_soucet, ischemie_max, pocet_ischemickych_oblasti_z
+22:34:32  Rozhodovací práh (max. MCC ve vnitřní CV): 0.376
+22:34:32  Koeficienty logistické regrese (standardizované příznaky):
+min_z_zatez                    -0.320
+min_z_klid                     -0.201
+SRS                             0.163
+pocet_defektu_klid              0.173
+ischemie_max                    0.184
+ischemie_soucet                 0.222
+pocet_ischemickych_oblasti_z    0.231
+SSS                             0.246
+SDS                             0.258
+pocet_defektu_zatez             0.340
+22:34:32  Resubstituce (trénovací data): MCC = 0.592, Acc = 0.845, Se = 0.858, Sp = 0.795
+22:34:32  Odhad úspěšnosti na nových datech (CV): MCC = 0.550 ± 0.024 (sd přes repetice), fold-level sd = 0.153
+22:34:32  Rozdíl MCC resubstituce - CV = 0.042 (míra přeučení)
+22:34:32  Model uložen: logs\experiment_predzpracovani\model.joblib

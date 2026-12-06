@@ -1,0 +1,74 @@
+{
+  "seed": 42,
+  "cesty": {
+    "data": "data/train.csv",
+    "model": "models/model.joblib",
+    "logy": "logs"
+  },
+  "validace": {
+    "n_splits": 5,
+    "n_repeats": 10
+  },
+  "ladeni_prahu": {
+    "n_splits": 5,
+    "n_repeats": 5
+  },
+  "predzpracovani": {
+    "orez_kvantil": 0.0,
+    "imputace": "knn",
+    "knn_sousedu": 5,
+    "zakladni": false,
+    "rozdily": false,
+    "souhrnne": false,
+    "skore_defektu": true,
+    "ischemie": true,
+    "prah_defektu": 2.0
+  },
+  "finalni_model": "auto",
+  "kandidati": {
+    "LR (surová data)": {
+      "typ": "LR",
+      "parametry": {"C": 0.03},
+      "predzpracovani": {"imputace": "median", "zakladni": true, "rozdily": true,
+                         "skore_defektu": false, "ischemie": false}
+    },
+    "LR (bez skóre ischemie)": {
+      "typ": "LR",
+      "parametry": {"C": 0.03},
+      "predzpracovani": {"ischemie": false}
+    },
+    "LR": {
+      "typ": "LR",
+      "parametry": {"C": 0.03}
+    },
+    "SVM": {
+      "typ": "SVM",
+      "parametry": {"C": 1.0, "kernel": "rbf", "gamma": "scale"}
+    },
+    "NB": {
+      "typ": "NB",
+      "parametry": {}
+    },
+    "kNN": {
+      "typ": "kNN",
+      "parametry": {"n_neighbors": 25, "weights": "distance"}
+    },
+    "RF": {
+      "typ": "RF",
+      "parametry": {"n_estimators": 300, "min_samples_leaf": 5}
+    },
+    "MLP": {
+      "typ": "MLP",
+      "parametry": {"hidden_layer_sizes": [16], "alpha": 10.0}
+    },
+    "Ensemble (LR + MLP)": {
+      "typ": "VOTE",
+      "parametry": {
+        "clenove": [
+          {"nazev": "LR", "typ": "LR", "parametry": {"C": 0.03}},
+          {"nazev": "MLP", "typ": "MLP", "parametry": {"hidden_layer_sizes": [16], "alpha": 10.0}}
+        ]
+      }
+    }
+  }
+}

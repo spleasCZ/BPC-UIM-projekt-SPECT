@@ -1,0 +1,14 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Odevzdávací archiv (vytváří se ze souborů repozitáře)
+*.zip
+
+# Materiály k předmětu, které nejsou součástí řešení
+HodnoceniModelu.pdf
+zadani.txt
+# (perfuze_myokardu.csv je totéž co data/train.csv)
+perfuze_myokardu.csv

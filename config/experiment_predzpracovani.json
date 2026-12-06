@@ -1,0 +1,66 @@
+{
+  "_popis": "Porovnání variant předzpracování se stejným klasifikátorem (LR, C = 0.03). Spuštění: python train.py --config config/experiment_predzpracovani.json (výstupy jdou do logs/experiment_predzpracovani, hlavní model se nepřepíše).",
+  "seed": 42,
+  "cesty": {
+    "data": "data/train.csv",
+    "model": "logs/experiment_predzpracovani/model.joblib",
+    "logy": "logs/experiment_predzpracovani"
+  },
+  "validace": {
+    "n_splits": 5,
+    "n_repeats": 10
+  },
+  "ladeni_prahu": {
+    "n_splits": 5,
+    "n_repeats": 5
+  },
+  "predzpracovani": {
+    "orez_kvantil": 0.0,
+    "imputace": "knn",
+    "knn_sousedu": 5,
+    "zakladni": false,
+    "rozdily": false,
+    "souhrnne": false,
+    "skore_defektu": true,
+    "ischemie": false,
+    "prah_defektu": 2.0
+  },
+  "finalni_model": "auto",
+  "kandidati": {
+    "surová (44)": {
+      "typ": "LR", "parametry": {"C": 0.03},
+      "predzpracovani": {"zakladni": true, "skore_defektu": false}
+    },
+    "surová + rozdíly (66)": {
+      "typ": "LR", "parametry": {"C": 0.03},
+      "predzpracovani": {"zakladni": true, "rozdily": true, "skore_defektu": false}
+    },
+    "surová + skóre (51)": {
+      "typ": "LR", "parametry": {"C": 0.03},
+      "predzpracovani": {"zakladni": true}
+    },
+    "skóre + rozdíly (29)": {
+      "typ": "LR", "parametry": {"C": 0.03},
+      "predzpracovani": {"rozdily": true}
+    },
+    "skóre + souhrnné (13)": {
+      "typ": "LR", "parametry": {"C": 0.03},
+      "predzpracovani": {"souhrnne": true}
+    },
+    "skóre (7)": {
+      "typ": "LR", "parametry": {"C": 0.03}
+    },
+    "skóre + ischemie (10)": {
+      "typ": "LR", "parametry": {"C": 0.03},
+      "predzpracovani": {"ischemie": true}
+    },
+    "skóre + ischemie, imputace medián": {
+      "typ": "LR", "parametry": {"C": 0.03},
+      "predzpracovani": {"ischemie": true, "imputace": "median"}
+    },
+    "skóre + ischemie, ořez 1 %": {
+      "typ": "LR", "parametry": {"C": 0.03},
+      "predzpracovani": {"ischemie": true, "orez_kvantil": 0.01}
+    }
+  }
+}
